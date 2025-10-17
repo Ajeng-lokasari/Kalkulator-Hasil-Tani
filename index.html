@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Hasil Panen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #7bd4ed 0%, #20b113 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #d2e568 0%, #73ed79 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 15px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+        
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-hitung {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+        }
+        
+        .btn-hitung:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        
+        .btn-reset {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-reset:hover {
+            background: #da190b;
+            transform: translateY(-2px);
+        }
+        
+        .hasil {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            display: none;
+        }
+        
+        .hasil.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hasil h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 22px;
+            text-align: center;
+        }
+        
+        .hasil-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .hasil-item:last-child {
+            border-bottom: none;
+            margin-top: 10px;
+            padding-top: 15px;
+            border-top: 2px solid #4CAF50;
+        }
+        
+        .hasil-label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .hasil-value {
+            font-weight: 700;
+            color: #4CAF50;
+            font-size: 18px;
+        }
+        
+        .hasil-item:last-child .hasil-value {
+            font-size: 24px;
+            color: #2196F3;
+        }
+        
+        .info-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        
+        .info-box p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #856404;
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌾 Kalkulator Hasil Panen</h1>
+            <p>Hitung hasil panen dan pendapatan Anda dengan mudah</p>
+        </div>
+        
+        <div class="content">
+            <div class="form-group">
+                <label for="jenisTanaman">Jenis Tanaman</label>
+                <select id="jenisTanaman">
+                    <option value="">-- Pilih Jenis Tanaman --</option>
+                    <option value="padi">Padi</option>
+                    <option value="jagung">Jagung</option>
+                    <option value="kedelai">Kedelai</option>
+                    <option value="cabai">Cabai</option>
+                    <option value="tomat">Tomat</option>
+                    <option value="bawang">Bawang Merah</option>
+                    <option value="lainnya">Lainnya</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="luasLahan">Luas Lahan (Hektar)</label>
+                <input type="number" id="luasLahan" placeholder="Contoh: 2.5" step="0.01" min="0">
+            </div>
+            
+            <div class="form-group">
+                <label for="hasilPanen">Hasil Panen Total (Kg)</label>
+                <input type="number" id="hasilPanen" placeholder="Contoh: 5000" step="0.1" min="0">
+            </div>
+            
+            <div class="form-group">
+                <label for="hargaJual">Harga Jual per Kg (Rp)</label>
+                <input type="number" id="hargaJual" placeholder="Contoh: 8000" step="100" min="0">
+            </div>
+            
+            <div class="form-group">
+                <label for="biayaProduksi">Total Biaya Produksi (Rp)</label>
+                <input type="number" id="biayaProduksi" placeholder="Contoh: 15000000" step="1000" min="0">
+            </div>
+            
+            <div class="btn-container">
+                <button class="btn-hitung" onclick="hitungHasil()">📊 Hitung</button>
+                <button class="btn-reset" onclick="resetForm()">🔄 Reset</button>
+            </div>
+            
+            <div class="hasil" id="hasilDiv">
+                <h2>📈 Hasil Perhitungan</h2>
+                <div class="hasil-item">
+                    <span class="hasil-label">Jenis Tanaman:</span>
+                    <span class="hasil-value" id="hasilTanaman">-</span>
+                </div>
+                <div class="hasil-item">
+                    <span class="hasil-label">Luas Lahan:</span>
+                    <span class="hasil-value" id="hasilLahan">-</span>
+                </div>
+                <div class="hasil-item">
+                    <span class="hasil-label">Total Hasil Panen:</span>
+                    <span class="hasil-value" id="hasilTotal">-</span>
+                </div>
+                <div class="hasil-item">
+                    <span class="hasil-label">Produktivitas per Hektar:</span>
+                    <span class="hasil-value" id="hasilProduktivitas">-</span>
+                </div>
+                <div class="hasil-item">
+                    <span class="hasil-label">Pendapatan Kotor:</span>
+                    <span class="hasil-value" id="hasilPendapatan">-</span>
+                </div>
+                <div class="hasil-item">
+                    <span class="hasil-label">Biaya Produksi:</span>
+                    <span class="hasil-value" id="hasilBiaya">-</span>
+                </div>
+                <div class="hasil-item">
+                    <span class="hasil-label">💰 KEUNTUNGAN BERSIH:</span>
+                    <span class="hasil-value" id="hasilKeuntungan">-</span>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <p><strong>💡 Tips Penggunaan:</strong></p>
+                <p>• Masukkan semua data dengan lengkap dan akurat</p>
+                <p>• Hitung biaya produksi termasuk pupuk, pestisida, tenaga kerja, dll</p>
+                <p>• Gunakan satuan yang konsisten (Kg untuk panen, Rp untuk uang)</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function formatRupiah(angka) {
+            return 'Rp ' + angka.toLocaleString('id-ID');
+        }
+        
+        function formatAngka(angka) {
+            return angka.toLocaleString('id-ID', {maximumFractionDigits: 2});
+        }
+        
+        function hitungHasil() {
+            const jenisTanaman = document.getElementById('jenisTanaman').value;
+            const luasLahan = parseFloat(document.getElementById('luasLahan').value);
+            const hasilPanen = parseFloat(document.getElementById('hasilPanen').value);
+            const hargaJual = parseFloat(document.getElementById('hargaJual').value);
+            const biayaProduksi = parseFloat(document.getElementById('biayaProduksi').value);
+            
+            // Validasi input
+            if (!jenisTanaman) {
+                alert('⚠️ Silakan pilih jenis tanaman!');
+                return;
+            }
+            
+            if (!luasLahan || !hasilPanen || !hargaJual || !biayaProduksi) {
+                alert('⚠️ Mohon isi semua kolom dengan lengkap!');
+                return;
+            }
+            
+            if (luasLahan <= 0 || hasilPanen <= 0 || hargaJual <= 0 || biayaProduksi < 0) {
+                alert('⚠️ Nilai tidak boleh negatif atau nol!');
+                return;
+            }
+            
+            // Perhitungan
+            const produktivitas = hasilPanen / luasLahan;
+            const pendapatanKotor = hasilPanen * hargaJual;
+            const keuntunganBersih = pendapatanKotor - biayaProduksi;
+            
+            // Tampilkan hasil
+            const namaTanaman = document.getElementById('jenisTanaman').options[document.getElementById('jenisTanaman').selectedIndex].text;
+            document.getElementById('hasilTanaman').textContent = namaTanaman;
+            document.getElementById('hasilLahan').textContent = formatAngka(luasLahan) + ' Ha';
+            document.getElementById('hasilTotal').textContent = formatAngka(hasilPanen) + ' Kg';
+            document.getElementById('hasilProduktivitas').textContent = formatAngka(produktivitas) + ' Kg/Ha';
+            document.getElementById('hasilPendapatan').textContent = formatRupiah(pendapatanKotor);
+            document.getElementById('hasilBiaya').textContent = formatRupiah(biayaProduksi);
+            
+            const hasilKeuntunganEl = document.getElementById('hasilKeuntungan');
+            hasilKeuntunganEl.textContent = formatRupiah(keuntunganBersih);
+            
+            // Ubah warna berdasarkan untung/rugi
+            if (keuntunganBersih >= 0) {
+                hasilKeuntunganEl.style.color = '#4CAF50';
+            } else {
+                hasilKeuntunganEl.style.color = '#f44336';
+            }
+            
+            // Tampilkan div hasil
+            document.getElementById('hasilDiv').classList.add('show');
+            
+            // Scroll ke hasil
+            document.getElementById('hasilDiv').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        function resetForm() {
+            document.getElementById('jenisTanaman').value = '';
+            document.getElementById('luasLahan').value = '';
+            document.getElementById('hasilPanen').value = '';
+            document.getElementById('hargaJual').value = '';
+            document.getElementById('biayaProduksi').value = '';
+            document.getElementById('hasilDiv').classList.remove('show');
+        }
+        
+        // Enter key untuk hitung
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    hitungHasil();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
